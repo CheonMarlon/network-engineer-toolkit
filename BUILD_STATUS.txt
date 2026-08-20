@@ -1,0 +1,8 @@
+Network Engineer Toolkit 1.1.0 - Release Validation
+
+Source validation: PASS
+Python compile check: PASS
+Regression tests: 19 passed
+Windows-native live execution: not available in this Linux build environment
+Windows EXE: intentionally omitted because the bundled EXE from the input archive was stale relative to the hardened source.
+Build a fresh Windows EXE with build_exe.bat on Windows; the script validates source and runs --self-test before PyInstaller.

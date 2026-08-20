@@ -59,6 +59,16 @@ This edition is organized around **cases and workflows** rather than a flat comm
 
 Suitable for both live technician work and networking coursework/labs.
 
+## Validation / self-test
+
+The source edition includes a deterministic regression suite and a CLI self-test entry point. From the project directory:
+
+```bat
+python src\main.py --self-test
+```
+
+The test suite covers PowerShell/CIM normalization, gateway handling, DNS parsing, HTTP fallback behavior, TLS input validation, TCP scan bounds, subnet calculations, VLSM allocation, case persistence, and menu reachability. Windows-native command modules are smoke-tested with mocked command responses in CI/source testing; live Windows behavior still requires a Windows workstation.
+
 ## Professional limitations
 
 This is a workstation-side network troubleshooting toolkit. It is **not** a replacement for:
@@ -73,6 +83,10 @@ This is a workstation-side network troubleshooting toolkit. It is **not** a repl
 Those can be added as optional integrations without making the core portable toolkit depend on them.
 
 ---
+
+## Build / release validation
+
+The repository ships the Windows build script. `build_exe.bat` validates the source and runs the self-test before invoking PyInstaller, so a stale/broken source tree is rejected before an EXE is produced.
 
 ## Getting the EXE
 

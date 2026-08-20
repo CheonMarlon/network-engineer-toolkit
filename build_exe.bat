@@ -53,14 +53,20 @@ if errorlevel 1 (
     )
 )
 
-echo [2/3] Validating source...
+echo [2/3] Validating source and regression tests...
 "%PYTHON%" -m compileall -q src
 if errorlevel 1 (
     echo [FAIL] Source validation failed.
     pause
     exit /b 1
 )
-echo [OK] Source validation passed.
+"%PYTHON%" src\main.py --self-test
+if errorlevel 1 (
+    echo [FAIL] Regression tests failed.
+    pause
+    exit /b 1
+)
+echo [OK] Source validation and regression tests passed.
 
 echo.
 echo [3/3] Building console EXE...
