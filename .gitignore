@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+dist/
+*.spec
+Network-Engineer-Toolkit.exe
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Session/case data and generated reports (remove if you want these tracked)
+sessions/
+reports/
+
+# Editor/OS
+.vscode/
+.DS_Store
+Thumbs.db

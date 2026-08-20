@@ -1,0 +1,2 @@
+# Runtime: Python 3.11+ standard library only
+# Build: PyInstaller >= 6.0
